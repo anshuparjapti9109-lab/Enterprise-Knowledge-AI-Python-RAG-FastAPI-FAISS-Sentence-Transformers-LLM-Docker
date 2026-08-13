@@ -1,0 +1,33 @@
+services:
+  enterprise-knowledge-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: enterprise-knowledge-ai:latest
+    container_name: enterprise-knowledge-ai
+    restart: unless-stopped
+    ports:
+      - "${API_PORT:-8000}:8000"
+    env_file:
+      - .env
+    environment:
+      API_HOST: 0.0.0.0
+      API_PORT: 8000
+      DATA_DIR: /app/data
+      UPLOAD_DIR: /app/data/uploads
+      INDEX_DIR: /app/data/index
+      CACHE_DIR: /app/data/cache
+      LOG_DIR: /app/data/logs
+      EVAL_REPORT_DIR: /app/data/eval_reports
+    volumes:
+      - knowledge-data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+
+volumes:
+  knowledge-data:
+    driver: local

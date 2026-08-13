@@ -1,0 +1,17 @@
+[
+  {
+    "question": "What is the purpose of this document?"
+  },
+  {
+    "question": "What policies or procedures are described?"
+  },
+  {
+    "question": "Who is responsible for enforcing the rules described in the document?"
+  },
+  {
+    "question": "What are the consequences of non-compliance?"
+  },
+  {
+    "question": "What is the effective date mentioned in the document?"
+  }
+]

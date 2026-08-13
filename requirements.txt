@@ -1,0 +1,35 @@
+# Requires Python >=3.14 (tested on 3.14.5)
+fastapi==0.141.1
+uvicorn[standard]==0.52.2
+pydantic==2.13.4
+pydantic-settings==2.15.0
+python-multipart==0.0.32
+python-dotenv==1.2.2
+
+# RAG core
+PyMuPDF==1.28.2
+sentence-transformers==5.7.0
+transformers==5.15.0
+faiss-cpu==1.15.0
+
+# Data / ML
+numpy==2.5.2
+pandas==3.0.5
+scikit-learn==1.9.0
+
+# LLM providers (optional at runtime; provider is selected via LLM_PROVIDER)
+openai==3.0.0
+anthropic==0.121.0
+groq==1.6.0
+huggingface-hub==1.27.0
+
+# Observability / UX
+loguru==0.7.3
+rich==15.0.0
+matplotlib==3.11.1
+seaborn==0.13.2
+
+# Testing
+pytest==9.1.1
+pytest-asyncio==1.4.0
+httpx==0.28.1
